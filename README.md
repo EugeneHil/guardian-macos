@@ -1,6 +1,38 @@
-# guardian-macos
+<p align="center">
+  <img src="docs/images/icon.png" width="120" alt="Guardian icon"/>
+</p>
 
-macOS agent of **Guardian**, a lightweight Endpoint DLP. It denies opening protected files (secrets such as `.env` and `~/.ssh`) to processes on an admin-managed blocklist (browsers, AI apps, anything the admin adds). Decisions use metadata only; file contents are never inspected. The agent consists of a menu bar app (GuardianApp), an Endpoint Security system extension (DlpExtension) and an Objective‑C++ bridge (CoreBridge) to the shared C++17 rule engine from [guardian-core](https://github.com/EugeneHil/guardian-core). Policies live on a server and are pulled over pinned HTTPS. Failures fail open: the agent must never block the user's work.
+<h1 align="center">guardian-macos</h1>
+
+<p align="center">macOS agent of <strong>Guardian</strong> — a lightweight Endpoint DLP</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-macOS-black?logo=apple&logoColor=white" alt="macOS"/>
+  <img src="https://img.shields.io/badge/rule%20engine-C%2B%2B%2017-00599C?logo=cplusplus&logoColor=white" alt="C++17 rule engine"/>
+  <img src="https://img.shields.io/badge/coverage-%E2%89%A580%25-brightgreen" alt="coverage gate"/>
+</p>
+
+---
+
+macOS agent of **Guardian**. It denies opening protected files (secrets such as `.env` and `~/.ssh`) to processes on an admin-managed blocklist (browsers, AI apps, anything the admin adds). Decisions use metadata only; file contents are never inspected. The agent consists of a menu bar app (GuardianApp), an Endpoint Security system extension (DlpExtension) and an Objective‑C++ bridge (CoreBridge) to the shared C++17 rule engine from [guardian-core](https://github.com/EugeneHil/guardian-core). Policies live on a server and are pulled over pinned HTTPS. Failures fail open: the agent must never block the user's work.
+
+## Demo
+
+The menu bar app shows protection status and policy sync; every denied open shows up as an event in the server's web panel:
+
+<p align="center">
+  <img src="docs/images/popover.png" width="300" alt="Menu bar popover: protection active, policy synced"/>
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/images/events-panel.png" width="520" alt="Web panel: Safari blocked from opening an .env file"/>
+</p>
+
+**Walkthrough** — 10 minutes, RU voiceover, EN subtitles:
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=7OBHxwS6VsM">
+    <img src="https://img.youtube.com/vi/7OBHxwS6VsM/maxresdefault.jpg" width="560" alt="Guardian walkthrough video"/>
+  </a>
+</p>
 
 - Design: [docs/superpowers/specs/2026-10-20-guardian-design.md](docs/superpowers/specs/2026-10-20-guardian-design.md)
 - Plans: [docs/superpowers/plans/](docs/superpowers/plans/)
